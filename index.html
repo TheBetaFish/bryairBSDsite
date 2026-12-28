@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bryairBSD</title>
+<meta name="description" content="A desktop operating system built on FreeBSD. At the very beginning.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" id="top"><img src="mark.png" width="50" height="50" alt="">bryairBSD</a>
+  <nav aria-label="Main"><a href="#status">Status</a><a href="#utilities">Utilities</a><a href="#mac">Mac programs</a><a href="#changes">Changes</a><a href="#building">Building</a></nav>
+</div></header>
+
+<div class="front steel"><div class="wrap">
+  <img src="logo.webp" width="960" height="675" alt="The bryairBSD logo: a blue glass sphere with a white B, and a steel ring around it">
+  <h1>bryairBSD</h1>
+  <p class="tag">A desktop operating system, built on FreeBSD</p>
+  <div class="go"><a class="btn main" href="https://github.com/TheBetaFish/bryairBSD">Source code</a><a class="btn" href="#building">Build it</a></div>
+  <p class="fine">There is nothing to install yet. The project is at the very beginning.</p>
+</div></div>
+
+<main>
+<section class="wrap split" id="status">
+  <div>
+    <h2>Status</h2>
+    <p>bryairBSD will have its own desktop, its own browser, and support for Mac programs. Right now it is FreeBSD&nbsp;16&#8209;CURRENT with the first of our own utilities added.</p>
+    <p>The desktop, the browser and other large parts will have repositories of their own. The main one is the operating system underneath.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Base system</th><td><b>In the source.</b> FreeBSD 16-CURRENT</td></tr>
+    <tr><th scope="row">Our own utilities</th><td><b>In the source.</b> Seven so far</td></tr>
+    <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>In the source.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
+    <tr><th scope="row">Mac programs</th><td><b>Works on Linux.</b> Compiles for bryairBSD, but hasn’t been run there yet</td></tr>
+    <tr><th scope="row">Desktop environment</th><td>Planned</td></tr>
+    <tr><th scope="row">Web browser</th><td>Planned</td></tr>
+    <tr><th scope="row">Desktop installer</th><td>Planned</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="steel band" id="utilities"><div class="wrap">
+  <h2>Utilities</h2>
+  <div class="split wide">
+    <div>
+      <p>Written from scratch, from manual pages and system headers. They get everything from the kernel directly and need no <code>/proc</code>.</p>
+      <dl>
+        <dt>bedit</dt><dd>Text editor with the keys desktop programs use</dd>
+        <dt>bpager</dt><dd>Reads text a screen at a time</dd>
+        <dt>pidof</dt><dd>Finds process IDs by program name; FreeBSD has none</dd>
+        <dt>ps</dt><dd>Lists processes</dd>
+        <dt>killall</dt><dd>Signals processes by name</dd>
+        <dt>sysctl</dt><dd>Reads and changes kernel settings</dd>
+        <dt>mount</dt><dd>Attaches and lists file systems</dd>
+      </dl>
+      <p>The last four stay in <code>/usr/libexec/bryair</code> until they have proven themselves. FreeBSD’s are the ones you get by default.</p>
+    </div>
+    <figure><pre class="screen" tabindex="0" aria-label="The bedit editor with its own Makefile open">   3 # bryairBSD&#x27;s own utilities, written from scratch.
+   4 #
+   5 # The ones FreeBSD has too go in /usr/libexec/bryair, where nothing finds
+   6 # unless asked to, until they are ready to replace FreeBSD&#x27;s.
+   7
+   8 SUBDIR= bedit bpager killall mount pidof ps sysctl<span class="c"> </span>
+   9 SUBDIR_PARALLEL=
+  10
+  11 .include &lt;bsd.subdir.mk&gt;
+  12
+
+
+
+<span class="r"> Makefile  line 8 of 12, column 51                                            </span>
+ ^S Save  ^Q Quit  ^Z Undo  ^F Find  ^X Cut  ^C Copy  ^V Paste  F1 Help</pre><figcaption>bedit with the utilities’ own Makefile open. Captured from the real program, built on Linux for this picture.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="wrap" id="mac">
+  <h2>Mac programs</h2>
+  <div class="split">
+    <div>
+      <p><a href="https://github.com/TheBetaFish/PReV">PReV</a> is to Mac programs roughly what Wine is to Windows ones. The program’s own code runs directly on the processor, and PReV supplies the system library it expects. There is no emulation and no Apple code.</p>
+      <p>It covers command-line programs for Intel Macs. Programs with windows need Objective-C and AppKit, which are still missing.</p>
+    </div>
+    <div>
+      <h3>Official macOS builds that run on Linux with PReV</h3>
+      <p class="mono">age, caddy, clang-format, curl, docker-compose, dufs, fd, fzf, gh, hugo, hyperfine, jq, lazygit, mdbook, miniserve, ninja, oha, protoc, rclone, ripgrep, uv, yq</p>
+    </div>
+  </div>
+</section>
+
+<section class="steel band" id="changes"><div class="wrap">
+  <h2>Latest changes</h2>
+  <div class="feeds">
+    <div><h3>bryairBSD</h3><ul>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/27f73f299c4f7a0c7dfd19062973c0cd961b1169">bryair-utils: Add our own editor, pager, pidof, ps, killall, sysctl and mount</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/d8799f6dde01f1e72a714fc15c380a90934df311">contrib/toybox: Don’t crash when [ has no arguments</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/bbd7f9e9ca66a976d6c4021a88fa5b7308de0394">toybox: Build it next to FreeBSD’s commands</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/5eb62a47c4de6ff60a7925f0ec36d774aec17634">contrib/toybox: Import toybox 0.8.15</a></li>
+    </ul><a href="https://github.com/TheBetaFish/bryairBSD/commits">All changes</a></div>
+    <div><h3>PReV</h3><ul>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/PReV/commit/317d0b078abc9dc81880737ee8d9d522cf77582e">Allow any 0BSD code, Indium included, and nothing else</a></li>
+      <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/4caf9b845cdd982527be835adabe93e1e9844421">Watch files the way macOS programs expect: FSEvents and EVFILT_VNODE</a></li>
+      <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/586346749dc1f10cf084558d8ce58d95d088c1d2">Add Go support (0.4.0)</a></li>
+      <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/353cd672026c465b1fa8b79a3c998c7a57b2c221">Add networking: sockets, name lookup, kqueue and termios</a></li>
+    </ul><a href="https://github.com/TheBetaFish/PReV/commits">All changes</a></div>
+    <div><h3>Merged from FreeBSD</h3><ul>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/608e0be18459731807fb46def5c6a95c2f58e10c">caroot: Regenerate</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/e975f931e1cb32f417573fa02c067ea9424cd1d6">if_ovpn: Report the sent byte counters in OVPN_GET_STATS</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/d8d3e12fabc85d4bb9d918558c485fe54f3436e3">libc/arm: fix inverted overlap check in memmove()</a></li>
+      <li><time>2026-12-26</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/956d6e8313057a95f2632a93cf89ee8942e9f0b8">lib9p: release fids on Tversion</a></li>
+    </ul><a href="https://cgit.freebsd.org/src/log/">FreeBSD’s log</a></div>
+  </div>
+</div></section>
+
+<section class="wrap split" id="building">
+  <div><h2>Building</h2>
+    <p>It builds the way FreeBSD does, on a FreeBSD machine. These commands only build it. To install the result, follow <a href="https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld">the FreeBSD handbook</a>.</p>
+    <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/bryairBSD
+cd bryairBSD
+make -j$(sysctl -n hw.ncpu) buildworld
+make -j$(sysctl -n hw.ncpu) buildkernel</pre>
+    <p>Add <code>WITHOUT_BRYAIR_UTILS=yes</code> or <code>WITHOUT_TOYBOX=yes</code> to <code>/etc/src.conf</code> to leave those parts out.</p>
+  </div>
+  <div id="license"><h2>License</h2>
+    <p>All new code written for bryairBSD is <a href="https://opensource.org/license/0bsd">0BSD</a>: use it, change it, sell it, close it, and you don’t have to credit anyone. We think it is the one truly free license.</p>
+    <p>The whole system can’t be 0BSD, because it stands on FreeBSD. FreeBSD’s code and the other software that comes with it keep their own licenses. Most of FreeBSD’s is under the 2-clause BSD license, which asks you to keep its copyright notice.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Thanks to the FreeBSD Project, for more than thirty years of work that this starts from, and to Rob Landley and everyone who worked on toybox.</p>
+  <p>bryairBSD is a separate project, and isn’t affiliated with or endorsed by FreeBSD. Please don’t send FreeBSD bug reports about bryairBSD.</p>
+</div></footer>
+</body>
+</html>
