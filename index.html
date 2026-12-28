@@ -10,6 +10,17 @@ layout: default
 </div></div>
 
 <main>
+<section class="wrap" id="running">
+  <h2>Running</h2>
+  <p>It boots. These are real screens from bryairBSD. Select one to see it full size.</p>
+  <div class="shots">
+    <figure><a href="/images/boot.png"><img src="/images/boot.png" width="1440" height="800" alt="The boot menu, with a FreeBSD banner, a list of ways to boot, and a red sphere with horns drawn in letters"></a><figcaption>The boot menu, which is still FreeBSD’s</figcaption></figure>
+    <figure><a href="/images/shell.png"><img src="/images/shell.png" width="1440" height="800" alt="A root shell on bryairBSD. uname prints FreeBSD 16.0-CURRENT GENERIC-NODEBUG, df shows 555M used, and pidof, mount and sysctl print their results"></a><figcaption>A shell, with our own <b>pidof</b>, <b>mount</b> and <b>sysctl</b></figcaption></figure>
+    <figure><a href="/images/bedit.png"><img src="/images/bedit.png" width="1440" height="800" alt="bedit with line numbers and a short C program that prints hello from bryairBSD. The status line says saved hello.c"></a><figcaption>A C program written in <b>bedit</b>, our editor</figcaption></figure>
+    <figure><a href="/images/bpager.png"><img src="/images/bpager.png" width="1440" height="800" alt="The manual page of bedit, with a status line that says standard input, line 1, h: help, q: quit"></a><figcaption>bedit’s manual page in <b>bpager</b>, our pager</figcaption></figure>
+  </div>
+</section>
+
 <section class="wrap split" id="status">
   <div>
     <h2>Status</h2>
@@ -27,8 +38,8 @@ layout: default
   <table>
     <thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead>
     <tbody>
-    <tr><th scope="row">Base system</th><td><b>In the source.</b> FreeBSD 16-CURRENT</td></tr>
-    <tr><th scope="row">Our own utilities</th><td><b>In the source.</b> Seven so far</td></tr>
+    <tr><th scope="row">Base system</th><td><b>Boots.</b> FreeBSD 16-CURRENT</td></tr>
+    <tr><th scope="row">Our own utilities</th><td><b>Included.</b> Seven so far</td></tr>
     <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>In the source.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
     <tr><th scope="row">Mac programs</th><td><b>Works on Linux.</b> Compiles for bryairBSD, but hasn’t been run there yet</td></tr>
     <tr><th scope="row">Desktop environment</th><td>Planned</td></tr>

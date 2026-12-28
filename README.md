@@ -20,8 +20,10 @@ Posts are [Markdown](https://docs.github.com/en/get-started/writing-on-github/ge
 
     ![What the picture shows](/images/picture.png)
 
-For pictures, make a folder called `images` here with **Add file → Upload files**, and put
-them in it.
+To add a photo, drag it into the text while you are editing, or paste it. GitHub uploads it
+and puts in the line for it. Or
+[upload it to `images`](https://github.com/TheBetaFish/bryairBSDsite/upload/main/images) and
+write the line yourself, as above. Photos from a phone can hold the place they were taken.
 
 Without the page above: a post is a file named `_posts/2026-12-28-some-title.md` that starts
 with this.
@@ -37,6 +39,7 @@ with this.
 | `index.html` | The front page |
 | `_posts/` | Blog posts |
 | `blog/`, `write/` | The list of posts, and the page for starting one |
+| `images/` | Screenshots, and pictures for posts |
 | `_layouts/` | What is around every page and every post |
 | `style.css` | The look, light and dark |
 | `logo.png` | The logo, full size, with a transparent background |

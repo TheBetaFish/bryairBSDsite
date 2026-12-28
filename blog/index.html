@@ -15,7 +15,8 @@ description: Updates about bryairBSD, and whatever else comes up.
   {%- for post in site.posts %}
     <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time>
       <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
-      <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 45 | escape_once }}</p></li>
+      {%- assign text = post.excerpt | strip_html | normalize_whitespace %}{% if text == '' %}{% assign text = post.content | strip_html | normalize_whitespace %}{% endif %}
+      <p>{{ text | truncatewords: 45 | escape_once }}</p></li>
   {%- endfor %}
   </ul>
 {%- endif %}

@@ -112,6 +112,11 @@ footer p+p{margin:0}
 .recent-list{list-style:none;padding:0;margin-top:8px}
 .recent-list li{padding:5px 0;line-height:1.4}
 
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:22px}
+.shots a{display:block;border:1px solid var(--screen-edge);background:#000}
+.shots a:hover{outline:2px solid var(--link);outline-offset:1px}
+.shots img{display:block;width:100%;height:auto}
+
 /* blog */
 .title h1{font-size:clamp(32px,4.6vw,46px);line-height:1.1;overflow-wrap:break-word}
 .title{border-top:0}
@@ -142,6 +147,7 @@ input[type=text]{width:100%;max-width:34em;min-height:46px;padding:0 12px;font:i
 button.btn{font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
 main ol{margin:0;padding-left:1.4em;max-width:68ch}main ol li{margin-block:.4em}
 
+@media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.split,.split.wide,#building,#mac .split,.feeds,footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){header .wrap{padding-inline:10px}.logo{width:100%;justify-content:center}nav{width:100%;gap:8px 5px}nav a{flex:1 0 auto;padding:0 6px;font-size:14px}}
 @media(max-width:430px){nav a{flex:1 0 27%;white-space:nowrap}}
