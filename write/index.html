@@ -1,0 +1,37 @@
+---
+layout: default
+title: Write a post
+hidden: true
+---
+<div class="title steel"><div class="wrap"><h1>Write a post</h1></div></div>
+<main><section class="wrap">
+  <form id="new">
+    <label class="field" for="t">Title</label>
+    <input type="text" id="t" required maxlength="120" autocomplete="off">
+    <div><button class="btn main" type="submit">Continue on GitHub</button></div>
+  </form>
+  <h2 style="margin-top:36px">Then, on GitHub</h2>
+  <ol>
+    <li>Write below the second <code>---</code> line. <b>Preview</b> shows how it will look.</li>
+    <li>Press <b>Commit changes</b>, twice.</li>
+    <li>The post is on the blog a minute or two later.</li>
+  </ol>
+  <p style="margin-top:14px">Only people who can change the website’s repository can post.</p>
+</section></main>
+<script>
+document.getElementById('new').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var title = document.getElementById('t').value.trim();
+  if (!title) return;
+  var d = new Date(), two = function (n) { return String(n).padStart(2, '0'); };
+  var day = d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+  // The file name becomes the address: small letters, digits and hyphens
+  var slug = title.normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-$/, '') ||
+    'post-' + two(d.getHours()) + two(d.getMinutes());
+  // JSON's quoting is also valid in the file's YAML header
+  var text = '---\ntitle: ' + JSON.stringify(title) + '\n---\n\n';
+  location.href = 'https://github.com/TheBetaFish/bryairBSDsite/new/main?filename=' +
+    encodeURIComponent('_posts/' + day + '-' + slug + '.md') + '&value=' + encodeURIComponent(text);
+});
+</script>

@@ -1,0 +1,11 @@
+title: bryairBSD
+description: A desktop operating system built on FreeBSD. At the very beginning.
+url: https://bryairbsd.org
+permalink: /blog/:title/
+# Show a post even if its date is still tomorrow in the server's time zone
+future: true
+plugins: [jekyll-feed]
+exclude: [README.md, LICENSE]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, author: Bryair}

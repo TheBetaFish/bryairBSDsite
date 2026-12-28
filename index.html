@@ -1,21 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>bryairBSD</title>
-<meta name="description" content="A desktop operating system built on FreeBSD. At the very beginning.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="mark.png">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><div class="wrap">
-  <a class="logo" href="#top" id="top"><img src="mark.png" width="50" height="50" alt="">bryairBSD</a>
-  <nav aria-label="Main"><a href="#status">Status</a><a href="#utilities">Utilities</a><a href="#mac">Mac programs</a><a href="#changes">Changes</a><a href="#building">Building</a></nav>
-</div></header>
-
+---
+layout: default
+---
 <div class="front steel"><div class="wrap">
-  <img src="logo.webp" width="960" height="675" alt="The bryairBSD logo: a blue glass sphere with a white B, and a steel ring around it">
+  <img src="/logo.webp" width="960" height="675" alt="The bryairBSD logo: a blue glass sphere with a white B, and a steel ring around it">
   <h1>bryairBSD</h1>
   <p class="tag">A desktop operating system, built on FreeBSD</p>
   <div class="go"><a class="btn main" href="https://github.com/TheBetaFish/bryairBSD">Source code</a><a class="btn" href="#building">Build it</a></div>
@@ -28,6 +15,14 @@
     <h2>Status</h2>
     <p>bryairBSD will have its own desktop, its own browser, and support for Mac programs. Right now it is FreeBSD&nbsp;16&#8209;CURRENT with the first of our own utilities added.</p>
     <p>The desktop, the browser and other large parts will have repositories of their own. The main one is the operating system underneath.</p>
+    {%- if site.posts.size > 0 %}
+    <h3 class="recent">From the blog</h3>
+    <ul class="recent-list">
+      {%- for post in site.posts limit:3 %}
+      <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time><a href="{{ post.url }}">{{ post.title | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
   </div>
   <table>
     <thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead>
@@ -131,9 +126,3 @@ make -j$(sysctl -n hw.ncpu) buildkernel</pre>
 </section>
 </main>
 
-<footer><div class="wrap">
-  <p>Thanks to the FreeBSD Project, for more than thirty years of work that this starts from, and to Rob Landley and everyone who worked on toybox.</p>
-  <p>bryairBSD is a separate project, and isn’t affiliated with or endorsed by FreeBSD. Please don’t send FreeBSD bug reports about bryairBSD.</p>
-</div></footer>
-</body>
-</html>

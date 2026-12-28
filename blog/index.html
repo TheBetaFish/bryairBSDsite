@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+description: Updates about bryairBSD, and whatever else comes up.
+---
+<div class="title steel"><div class="wrap">
+  <h1>Blog</h1>
+  <p>Updates about bryairBSD, and whatever else comes up. <a href="/feed.xml">RSS</a></p>
+</div></div>
+<main><section class="wrap">
+{%- if site.posts.size == 0 %}
+  <p>No posts yet.</p>
+{%- else %}
+  <ul class="posts">
+  {%- for post in site.posts %}
+    <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time>
+      <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+      <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 45 | escape_once }}</p></li>
+  {%- endfor %}
+  </ul>
+{%- endif %}
+</section></main>

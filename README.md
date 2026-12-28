@@ -1,14 +1,49 @@
 # bryairBSDsite
 
-The website of [bryairBSD](https://github.com/TheBetaFish/bryairBSD). Plain HTML and CSS,
-with no build step: open `index.html` to see it, and push to `main` to update it.
+The website of [bryairBSD](https://github.com/TheBetaFish/bryairBSD), at
+[bryairbsd.org](https://bryairbsd.org). Every push to `main` updates it.
+
+## Writing a blog post
+
+Go to **[bryairbsd.org/write](https://bryairbsd.org/write/)**, type a title, and carry on
+from there. To change or delete a post later, open it in the `_posts` folder here and use
+the pencil or the bin.
+
+Posts are [Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax):
+
+    Plain text is a paragraph. **This is bold**, and [this is a link](https://example.com).
+
+    ## A heading
+
+    - a list
+    - of things
+
+    ![What the picture shows](/images/picture.png)
+
+For pictures, make a folder called `images` here with **Add file → Upload files**, and put
+them in it.
+
+Without the page above: a post is a file named `_posts/2026-12-28-some-title.md` that starts
+with this.
+
+    ---
+    title: "Some title"
+    ---
+
+## What is what
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The text |
+| `index.html` | The front page |
+| `_posts/` | Blog posts |
+| `blog/`, `write/` | The list of posts, and the page for starting one |
+| `_layouts/` | What is around every page and every post |
 | `style.css` | The look, light and dark |
 | `logo.png` | The logo, full size, with a transparent background |
-| `logo.webp`, `mark.png` | The logo as the page uses it, large and small |
+| `logo.webp`, `mark.png` | The logo as the pages use it, large and small |
 | `brush.png` | The brushed metal texture |
+| `CNAME` | Connects the site to bryairbsd.org |
+
+GitHub Pages puts the pages together with Jekyll. There is nothing to run yourself.
 
 It is [0BSD](LICENSE).
