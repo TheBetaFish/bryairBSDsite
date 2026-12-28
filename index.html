@@ -14,7 +14,10 @@ layout: default
   <h2>Running</h2>
   <p>It boots. These are real screens from bryairBSD. Select one to see it full size.</p>
   <div class="shots">
-    <figure><a href="/images/boot.png"><img src="/images/boot.png" width="1440" height="800" alt="The boot menu, with a FreeBSD banner, a list of ways to boot, and a red sphere with horns drawn in letters"></a><figcaption>The boot menu, which is still FreeBSD’s</figcaption></figure>
+    <figure class="big"><a href="/images/boot-menu.png"><img src="/images/boot-menu.png" width="1280" height="800" alt="The boot menu, with the bryairBSD name in silver letters, a list of ways to boot, and the logo: a blue glass sphere with a white B and a steel ring"></a><figcaption>The boot menu</figcaption></figure>
+    <figure><a href="/images/startup.png"><img src="/images/startup.png" width="1280" height="800" alt="The bryairBSD logo in the middle of a black screen"></a><figcaption>What you see while it starts</figcaption></figure>
+    <figure><a href="/images/boot-menu-text.png"><img src="/images/boot-menu-text.png" width="1440" height="800" alt="The same boot menu in plain text, with the name and the logo drawn in letters and symbols"></a><figcaption>The boot menu on a screen without graphics</figcaption></figure>
+    <figure><a href="/images/login.png"><img src="/images/login.png" width="1440" height="800" alt="Logging in as root. The welcome message says Welcome to bryairBSD, and lists the website, the source code and a few commands to start with"></a><figcaption>Logging in</figcaption></figure>
     <figure><a href="/images/shell.png"><img src="/images/shell.png" width="1440" height="800" alt="A root shell on bryairBSD. uname prints FreeBSD 16.0-CURRENT GENERIC-NODEBUG, df shows 555M used, and pidof, mount and sysctl print their results"></a><figcaption>A shell, with our own <b>pidof</b>, <b>mount</b> and <b>sysctl</b></figcaption></figure>
     <figure><a href="/images/bedit.png"><img src="/images/bedit.png" width="1440" height="800" alt="bedit with line numbers and a short C program that prints hello from bryairBSD. The status line says saved hello.c"></a><figcaption>A C program written in <b>bedit</b>, our editor</figcaption></figure>
     <figure><a href="/images/bpager.png"><img src="/images/bpager.png" width="1440" height="800" alt="The manual page of bedit, with a status line that says standard input, line 1, h: help, q: quit"></a><figcaption>bedit’s manual page in <b>bpager</b>, our pager</figcaption></figure>
@@ -24,7 +27,7 @@ layout: default
 <section class="wrap split" id="status">
   <div>
     <h2>Status</h2>
-    <p>bryairBSD will have its own desktop, its own browser, and support for Mac programs. Right now it is FreeBSD&nbsp;16&#8209;CURRENT with the first of our own utilities added.</p>
+    <p>bryairBSD will have its own desktop, its own browser, and support for Mac programs. Right now it is FreeBSD&nbsp;16&#8209;CURRENT with its own name and logo, and the first of our own utilities.</p>
     <p>The desktop, the browser and other large parts will have repositories of their own. The main one is the operating system underneath.</p>
     {%- if site.posts.size > 0 %}
     <h3 class="recent">From the blog</h3>
@@ -101,10 +104,10 @@ layout: default
   <h2>Latest changes</h2>
   <div class="feeds">
     <div><h3>bryairBSD</h3><ul>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/35dcfaf09280c404750de186638fee92b118ff27">Give bryairBSD its own name and logo</a></li>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/27f73f299c4f7a0c7dfd19062973c0cd961b1169">bryair-utils: Add our own editor, pager, pidof, ps, killall, sysctl and mount</a></li>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/d8799f6dde01f1e72a714fc15c380a90934df311">contrib/toybox: Don’t crash when [ has no arguments</a></li>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/bbd7f9e9ca66a976d6c4021a88fa5b7308de0394">toybox: Build it next to FreeBSD’s commands</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/5eb62a47c4de6ff60a7925f0ec36d774aec17634">contrib/toybox: Import toybox 0.8.15</a></li>
     </ul><a href="https://github.com/TheBetaFish/bryairBSD/commits">All changes</a></div>
     <div><h3>PReV</h3><ul>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/PReV/commit/317d0b078abc9dc81880737ee8d9d522cf77582e">Allow any 0BSD code, Indium included, and nothing else</a></li>

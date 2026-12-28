@@ -116,6 +116,8 @@ footer p+p{margin:0}
 .shots a{display:block;border:1px solid var(--screen-edge);background:#000}
 .shots a:hover{outline:2px solid var(--link);outline-offset:1px}
 .shots img{display:block;width:100%;height:auto}
+.shots figure:not(.big) img{aspect-ratio:9/5;object-fit:contain}
+.shots .big{grid-column:1/-1}
 
 /* blog */
 .title h1{font-size:clamp(32px,4.6vw,46px);line-height:1.1;overflow-wrap:break-word}
