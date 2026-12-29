@@ -50,7 +50,7 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;paddin
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:50px;color:#fff;text-decoration:none;font-size:22px;font-weight:700;text-shadow:0 -1px 0 rgb(0 0 0/.55)}
 /* Raised steel keys: lit top edge, a solid lip underneath and a shadow. They go down when pressed. */
 nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-size:15px;font-weight:700;color:#1f2429;text-decoration:none;text-shadow:0 1px 0 #fff;border-radius:2px;
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:700;color:#1f2429;text-decoration:none;text-shadow:0 1px 0 #fff;border-radius:2px;
 background:linear-gradient(#fff,#e3e7ea 45%,#bcc4cb);border:1px solid #14171a;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #98a1aa,0 3px 0 #14171a,0 6px 9px rgb(0 0 0/.5)}
 nav a:hover{color:#0a4fa8;background:linear-gradient(#fff,#f1f4f6 45%,#cfd6dc)}
 nav a:active{transform:translateY(3px);background:linear-gradient(#c3cad0,#dfe3e6);box-shadow:inset 0 2px 4px rgb(0 0 0/.35),0 0 0 #14171a}
@@ -97,7 +97,7 @@ figure{container-type:inline-size}
 figcaption{margin-top:9px;font-size:14px;color:var(--note)}
 .mono{font-size:15px;line-height:1.75;margin-top:8px}
 
-.feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.feeds{display:grid;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
 .feeds h3{padding-bottom:8px;border-bottom:1px solid var(--rule-strong);box-shadow:0 1px 0 var(--light-edge)}
 .feeds ul{list-style:none;padding:0;margin:10px 0 12px}
 .feeds li{padding:5px 0;line-height:1.4}
@@ -158,7 +158,7 @@ main ol{margin:0;padding-left:1.4em;max-width:68ch}main ol li{margin-block:.4em}
 @media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.split,.split.wide,.split.even,#building,#mac .split,.feeds,footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){nav a{padding:0 9px;font-size:14px}nav{gap:6px}}
-@media(max-width:760px){header .wrap{padding-inline:10px}.logo{width:100%;justify-content:center}nav{width:100%;gap:8px 5px}nav a{flex:1 0 auto;padding:0 6px;font-size:14px}}
-@media(max-width:620px){nav a{flex:1 0 19%;min-width:max-content;white-space:nowrap}}
+@media(max-width:899px){header .wrap{padding-inline:10px}.logo{width:100%;justify-content:center}nav{width:100%;gap:8px 5px}nav a{flex:1 0 auto;padding:0 6px;font-size:14px}}
+@media(max-width:700px){nav a{flex:1 0 30%;min-width:max-content;white-space:nowrap}}
 @media(max-width:400px){nav{gap:8px 4px}nav a{padding:0 3px;font-size:13px}}
 @media(max-width:480px){th,td{padding:8px 10px}}
