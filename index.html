@@ -6,10 +6,33 @@ layout: default
   <h1>bryairBSD</h1>
   <p class="tag">A desktop operating system, built on FreeBSD</p>
   <div class="go"><a class="btn main" href="https://github.com/TheBetaFish/bryairBSD">Source code</a><a class="btn" href="#building">Build it</a></div>
-  <p class="fine">There is nothing to install yet. The project is at the very beginning.</p>
+  <p class="fine">There is nothing to install yet, but you can <a href="#building">try it in a virtual machine</a>.</p>
 </div></div>
 
 <main>
+<section class="wrap" id="desktop">
+  <h2>Desktop</h2>
+  <div class="split even">
+    <div>
+      <p><a href="https://github.com/TheBetaFish/BDE">BDE</a> is bryairBSD’s own desktop environment, written from scratch in C. It uses no library beyond the system’s own. The processor draws everything, down to the letters.</p>
+      <p>It comes with a terminal, a file manager, a text editor, Paint, a picture viewer, a calculator, a system monitor, a clock, a task list and two games. Other programs can open windows through its own protocol.</p>
+    </div>
+    <div>
+      <p>It’s at an early stage. Only root can use it so far, there is no login screen or sound, and programs made for X or Wayland, like Firefox, don’t work in it yet.</p>
+      <p>On Linux it also opens as a window on a Wayland desktop:</p>
+      <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/BDE
+cd BDE
+make &amp;&amp; ./bryair-desktop</pre>
+    </div>
+  </div>
+  <div class="shots tall">
+    <figure class="big"><a href="/images/desktop.webp"><img src="/images/desktop.webp" width="1600" height="900" alt="The desktop: a terminal, the file manager and a clock over a background with a blue planet and its steel ring. A steel bar along the bottom has the bryairBSD logo, the open windows and the time"></a><figcaption>A terminal, the files and a clock</figcaption></figure>
+    <figure><a href="/images/desktop-settings.webp"><img src="/images/desktop-settings.webp" width="1600" height="900" alt="The settings, open at eight backgrounds to choose from, over a background of a sunrise behind a planet"></a><figcaption>Eight backgrounds, or a picture of your own</figcaption></figure>
+    <figure><a href="/images/desktop-dark.webp"><img src="/images/desktop-dark.webp" width="1600" height="900" alt="Mines and a calculator in dark colors with orange highlights, over a background with northern lights"></a><figcaption>Dark colors, with Mines and the calculator</figcaption></figure>
+  </div>
+  <p class="aside">BDE took these pictures itself, running on Linux.</p>
+</section>
+
 <section class="wrap" id="running">
   <h2>Running</h2>
   <p>It boots. These are real screens from bryairBSD. Select one to see it full size.</p>
@@ -27,8 +50,8 @@ layout: default
 <section class="wrap split" id="status">
   <div>
     <h2>Status</h2>
-    <p>bryairBSD will have its own desktop, its own browser, and support for Mac programs. Right now it is FreeBSD&nbsp;16&#8209;CURRENT with its own name and logo, and the first of our own utilities.</p>
-    <p>The desktop, the browser and other large parts will have repositories of their own. The main one is the operating system underneath.</p>
+    <p>Right now bryairBSD is FreeBSD&nbsp;16&#8209;CURRENT with its own name, its own desktop and the first of our own utilities. A browser, an installer and support for Mac programs are still to come.</p>
+    <p>Large parts, like the desktop, have repositories of their own. The main one is the operating system underneath.</p>
     {%- if site.posts.size > 0 %}
     <h3 class="recent">From the blog</h3>
     <ul class="recent-list">
@@ -42,10 +65,11 @@ layout: default
     <thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead>
     <tbody>
     <tr><th scope="row">Base system</th><td><b>Boots.</b> FreeBSD 16-CURRENT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/TheBetaFish/BDE">Desktop environment</a></th><td><b>Works.</b> Only root can use it so far</td></tr>
     <tr><th scope="row">Our own utilities</th><td><b>Included.</b> Seven so far</td></tr>
-    <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>In the source.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
+    <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>Included.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
     <tr><th scope="row">Mac programs</th><td><b>Works on Linux.</b> Compiles for bryairBSD, but hasn’t been run there yet</td></tr>
-    <tr><th scope="row">Desktop environment</th><td>Planned</td></tr>
+    <tr><th scope="row">Disk image</th><td><b>Works.</b> For virtual machines, and you make it yourself</td></tr>
     <tr><th scope="row">Web browser</th><td>Planned</td></tr>
     <tr><th scope="row">Desktop installer</th><td>Planned</td></tr>
     </tbody>
@@ -104,11 +128,17 @@ layout: default
   <h2>Latest changes</h2>
   <div class="feeds">
     <div><h3>bryairBSD</h3><ul>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/c558057f9d0ad25a47c070c3193349a47edf59c9">Add the desktop to the disk image</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/24a2e143d1c53d0e8da561279459d49088badf01">tools/bryair: Add a script that makes a disk image on Linux</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/822d21f29d8d34f389bc156e6de5685692547d9c">build: Build lex before kbdcontrol</a></li>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/35dcfaf09280c404750de186638fee92b118ff27">Give bryairBSD its own name and logo</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/27f73f299c4f7a0c7dfd19062973c0cd961b1169">bryair-utils: Add our own editor, pager, pidof, ps, killall, sysctl and mount</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/d8799f6dde01f1e72a714fc15c380a90934df311">contrib/toybox: Don’t crash when [ has no arguments</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/bbd7f9e9ca66a976d6c4021a88fa5b7308de0394">toybox: Build it next to FreeBSD’s commands</a></li>
     </ul><a href="https://github.com/TheBetaFish/bryairBSD/commits">All changes</a></div>
+    <div><h3>BDE, the desktop</h3><ul>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/06ce0174f40c157d7e0bcbff117e94f3d0423d8c">Come to the front when started in the background</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/d3eea4f64d6c8cbbe78c3d0103cb58828ea3572f">Draw with all of the processor’s cores, and only what’s different</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/059262318a205fb04570ceab043a9842b18d0b62">Give apps buttons, fields, lists and a way to pick files</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/4a4d76a2034496b0fd790b0cfab046fa40553728">Let other programs open windows, through a protocol of our own</a></li>
+    </ul><a href="https://github.com/TheBetaFish/BDE/commits">All changes</a></div>
     <div><h3>PReV</h3><ul>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/PReV/commit/317d0b078abc9dc81880737ee8d9d522cf77582e">Allow any 0BSD code, Indium included, and nothing else</a></li>
       <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/4caf9b845cdd982527be835adabe93e1e9844421">Watch files the way macOS programs expect: FSEvents and EVFILT_VNODE</a></li>
@@ -126,7 +156,14 @@ layout: default
 
 <section class="wrap split" id="building">
   <div><h2>Building</h2>
-    <p>It builds the way FreeBSD does, on a FreeBSD machine. These commands only build it. To install the result, follow <a href="https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld">the FreeBSD handbook</a>.</p>
+    <h3>To try it in a virtual machine</h3>
+    <p>On Linux, this builds everything and makes a disk image with the desktop. It needs no root, but it does need clang&nbsp;19 or newer, and about 6&nbsp;GB of space besides the source. If something is missing, it says what to install.</p>
+    <pre class="cmd" tabindex="0">git clone --depth 1 https://github.com/TheBetaFish/bryairBSD
+cd bryairBSD
+tools/bryair/make-image.sh</pre>
+    <p>At the end it prints the command that starts the image in QEMU. The image is only for testing: the desktop starts as root, and there is no password.</p>
+    <h3>On FreeBSD</h3>
+    <p>It builds the way FreeBSD does. These commands only build it. To install the result, follow <a href="https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld">the FreeBSD handbook</a>.</p>
     <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/bryairBSD
 cd bryairBSD
 make -j$(sysctl -n hw.ncpu) buildworld
