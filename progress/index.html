@@ -1,0 +1,60 @@
+---
+layout: default
+title: Progress
+description: What works in bryairBSD, what is still to come, and the latest changes.
+---
+<div class="title steel"><div class="wrap">
+  <h1>Progress</h1>
+  <p>What works, what’s still to come, and what changed lately.</p>
+</div></div>
+<main>
+<section class="wrap split" id="status">
+  <div>
+    <h2>Status</h2>
+    <p>Right now bryairBSD is FreeBSD&nbsp;16&#8209;CURRENT with its own name, its own desktop and browser, and the first of our own utilities. An installer and support for Mac programs are still to come.</p>
+    <p>Large parts, like the desktop and the browser, have repositories of their own. The main one is the operating system underneath.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Base system</th><td><b>Boots.</b> FreeBSD 16-CURRENT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/TheBetaFish/BDE">Desktop environment</a></th><td><b>Works.</b> Only root can use it so far</td></tr>
+    <tr><th scope="row"><a href="https://github.com/TheBetaFish/bryBrowser">Web browser</a></th><td><b>Works.</b> No JavaScript yet, and not in the disk image yet</td></tr>
+    <tr><th scope="row">Our own utilities</th><td><b>Included.</b> Seven so far</td></tr>
+    <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>Included.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
+    <tr><th scope="row">Mac programs</th><td><b>Works on Linux.</b> Compiles for bryairBSD, but hasn’t been run there yet</td></tr>
+    <tr><th scope="row"><a href="/download/">Disk image</a></th><td><b>0.01 is out.</b> For virtual machines</td></tr>
+    <tr><th scope="row">Desktop installer</th><td>Planned</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="steel band" id="changes"><div class="wrap">
+  <h2>Latest changes</h2>
+  <p>FreeBSD’s own changes are merged in too. They are in <a href="https://cgit.freebsd.org/src/log/">FreeBSD’s log</a>.</p>
+  <div class="feeds">
+    <div><h3>bryairBSD</h3><ul>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/c558057f9d0ad25a47c070c3193349a47edf59c9">Add the desktop to the disk image</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/24a2e143d1c53d0e8da561279459d49088badf01">tools/bryair: Add a script that makes a disk image on Linux</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/822d21f29d8d34f389bc156e6de5685692547d9c">build: Build lex before kbdcontrol</a></li>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/35dcfaf09280c404750de186638fee92b118ff27">Give bryairBSD its own name and logo</a></li>
+    </ul><a href="https://github.com/TheBetaFish/bryairBSD/commits">All changes</a></div>
+    <div><h3>BDE, the desktop</h3><ul>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/06ce0174f40c157d7e0bcbff117e94f3d0423d8c">Come to the front when started in the background</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/d3eea4f64d6c8cbbe78c3d0103cb58828ea3572f">Draw with all of the processor’s cores, and only what’s different</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/059262318a205fb04570ceab043a9842b18d0b62">Give apps buttons, fields, lists and a way to pick files</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/4a4d76a2034496b0fd790b0cfab046fa40553728">Let other programs open windows, through a protocol of our own</a></li>
+    </ul><a href="https://github.com/TheBetaFish/BDE/commits">All changes</a></div>
+    <div><h3>bryBrowser</h3><ul>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/2b4423da483e7e7e4b15d0ba655d0b7cb614324c">Rename the program to bryBrowser</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/b5b4511a12b3d22fe69c87dc52b80730847bb605">Add the browser</a></li>
+    </ul><a href="https://github.com/TheBetaFish/bryBrowser/commits">All changes</a></div>
+    <div><h3>PReV</h3><ul>
+      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/PReV/commit/317d0b078abc9dc81880737ee8d9d522cf77582e">Allow any 0BSD code, Indium included, and nothing else</a></li>
+      <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/4caf9b845cdd982527be835adabe93e1e9844421">Watch files the way macOS programs expect: FSEvents and EVFILT_VNODE</a></li>
+      <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/586346749dc1f10cf084558d8ce58d95d088c1d2">Add Go support (0.4.0)</a></li>
+      <li><time>2026-12-27</time><a href="https://github.com/TheBetaFish/PReV/commit/353cd672026c465b1fa8b79a3c998c7a57b2c221">Add networking: sockets, name lookup, kqueue and termios</a></li>
+    </ul><a href="https://github.com/TheBetaFish/PReV/commits">All changes</a></div>
+  </div>
+</div></section>
+</main>

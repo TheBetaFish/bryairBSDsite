@@ -50,10 +50,10 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;paddin
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:50px;color:#fff;text-decoration:none;font-size:22px;font-weight:700;text-shadow:0 -1px 0 rgb(0 0 0/.55)}
 /* Raised steel keys: lit top edge, a solid lip underneath and a shadow. They go down when pressed. */
 nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:700;color:#1f2429;text-decoration:none;text-shadow:0 1px 0 #fff;border-radius:2px;
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-size:15px;font-weight:700;color:#1f2429;text-decoration:none;text-shadow:0 1px 0 #fff;border-radius:2px;
 background:linear-gradient(#fff,#e3e7ea 45%,#bcc4cb);border:1px solid #14171a;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #98a1aa,0 3px 0 #14171a,0 6px 9px rgb(0 0 0/.5)}
 nav a:hover{color:#0a4fa8;background:linear-gradient(#fff,#f1f4f6 45%,#cfd6dc)}
-nav a:active{transform:translateY(3px);background:linear-gradient(#c3cad0,#dfe3e6);box-shadow:inset 0 2px 4px rgb(0 0 0/.35),0 0 0 #14171a}
+nav a:active,nav a[aria-current]{transform:translateY(3px);background:linear-gradient(#c3cad0,#dfe3e6);box-shadow:inset 0 2px 4px rgb(0 0 0/.35),0 0 0 #14171a}
 
 .front{border-top:0;text-align:center}
 .front .wrap{padding-block:34px 42px}
@@ -125,6 +125,14 @@ footer p+p{margin:0}
 #building h3{margin-top:20px}
 #download .cmd{font-size:13px}
 
+.pic{display:block;border:1px solid var(--screen-edge);background:#000}
+.pic:hover{outline:2px solid var(--link);outline-offset:1px}
+.pic img{display:block;width:100%;height:auto}
+.show h2{margin:16px 0 4px;font-size:22px}
+.show h2 a{color:inherit;text-decoration-color:var(--underline)}
+.show h2 a:hover{color:var(--link)}
+.shows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:40px}
+
 /* blog */
 .title h1{font-size:clamp(32px,4.6vw,46px);line-height:1.1;overflow-wrap:break-word}
 .title{border-top:0}
@@ -155,10 +163,8 @@ input[type=text]{width:100%;max-width:34em;min-height:46px;padding:0 12px;font:i
 button.btn{font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
 main ol{margin:0;padding-left:1.4em;max-width:68ch}main ol li{margin-block:.4em}
 
-@media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.shots,.shows{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.split,.split.wide,.split.even,#building,#mac .split,.feeds,footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1060px){nav a{padding:0 9px;font-size:14px}nav{gap:6px}}
-@media(max-width:899px){header .wrap{padding-inline:10px}.logo{width:100%;justify-content:center}nav{width:100%;gap:8px 5px}nav a{flex:1 0 auto;padding:0 6px;font-size:14px}}
-@media(max-width:700px){nav a{flex:1 0 30%;min-width:max-content;white-space:nowrap}}
+@media(max-width:700px){header .wrap{padding-inline:10px}.logo{width:100%;justify-content:center}nav{width:100%;gap:8px 5px}nav a{flex:1 0 auto;padding:0 6px;font-size:14px}}
 @media(max-width:400px){nav{gap:8px 4px}nav a{padding:0 3px;font-size:13px}}
 @media(max-width:480px){th,td{padding:8px 10px}}

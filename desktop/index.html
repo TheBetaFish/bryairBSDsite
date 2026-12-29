@@ -1,0 +1,55 @@
+---
+layout: default
+title: Desktop
+description: bryairBSD has its own desktop environment and its own web browser, both written from scratch.
+---
+<div class="title steel"><div class="wrap">
+  <h1>Desktop</h1>
+  <p>BDE, the desktop environment, and bryBrowser, the web browser.</p>
+</div></div>
+<main>
+<section class="wrap" id="desktop">
+  <div class="split even">
+    <div>
+      <p><a href="https://github.com/TheBetaFish/BDE">BDE</a> is bryairBSD’s own desktop environment, written from scratch in C. It uses no library beyond the system’s own. The processor draws everything, down to the letters.</p>
+      <p>It comes with a terminal, a file manager, a text editor, Paint, a picture viewer, a calculator, a system monitor, a clock, a task list and two games. Other programs can open windows through its own protocol.</p>
+    </div>
+    <div>
+      <p>It’s at an early stage. Only root can use it so far, there is no login screen or sound, and programs made for X or Wayland, like Firefox, don’t work in it yet.</p>
+      <p>On Linux it also opens as a window on a Wayland desktop:</p>
+      <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/BDE
+cd BDE
+make &amp;&amp; ./bryair-desktop</pre>
+    </div>
+  </div>
+  <div class="shots tall">
+    <figure class="big"><a href="/images/desktop-on-bryairbsd.webp"><img src="/images/desktop-on-bryairbsd.webp" width="1280" height="800" alt="The desktop on bryairBSD: a terminal where uname prints FreeBSD 16.0-CURRENT, a clock, and a task list that says add a login screen, make a web browser, and put bryairBSD on a real computer"></a><figcaption>On bryairBSD, with a terminal, the clock and a task list</figcaption></figure>
+    <figure><a href="/images/desktop-settings.webp"><img src="/images/desktop-settings.webp" width="1600" height="900" alt="The settings, open at eight backgrounds to choose from, over a background of a sunrise behind a planet"></a><figcaption>Eight backgrounds, or a picture of your own</figcaption></figure>
+    <figure><a href="/images/desktop-dark.webp"><img src="/images/desktop-dark.webp" width="1600" height="900" alt="Mines and a calculator in dark colors with orange highlights, over a background with northern lights"></a><figcaption>Dark colors, with Mines and the calculator</figcaption></figure>
+  </div>
+  <p class="aside">The two smaller pictures were taken on Linux.</p>
+</section>
+
+<section class="wrap" id="browser">
+  <h2>Browser</h2>
+  <div class="split even">
+    <div>
+      <p><a href="https://github.com/TheBetaFish/bryBrowser">bryBrowser</a> is bryairBSD’s own web browser, written from scratch in C. It isn’t built on WebKit, Chromium or Firefox. Reading pages, laying them out, pictures and encryption are all its own code.</p>
+      <p>It has tabs, bookmarks, downloads, search on the page, zoom and dark pages. It gives up root before it loads anything.</p>
+      <p>There is no JavaScript yet, so pages that need it stay empty or don’t react. It’s new code that nobody else has checked, encryption included, so don’t use it for your bank.</p>
+    </div>
+    <div>
+      <p>It isn’t in the 0.01 disk image. On Linux you can build it with the desktop:</p>
+      <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/BDE
+git clone https://github.com/TheBetaFish/bryBrowser
+make -C BDE
+cd bryBrowser
+make BDEINC=../BDE/lib BDELIB=../BDE/lib/libbde.a</pre>
+      <p>Then start the desktop with <code>../BDE/bryair-desktop</code>, and <code>./bryBrowser</code> from the terminal in it.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <figure class="big"><a href="/images/browser-on-bryairbsd.webp"><img src="/images/browser-on-bryairbsd.webp" width="1280" height="800" alt="bryBrowser on the bryairBSD desktop, with a tab, an address bar and the front page of this website"></a><figcaption>This website in bryBrowser, on bryairBSD</figcaption></figure>
+  </div>
+</section>
+</main>

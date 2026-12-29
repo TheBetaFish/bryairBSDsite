@@ -37,6 +37,7 @@ with this.
 | File | What it is |
 | --- | --- |
 | `index.html` | The front page |
+| `download/`, `desktop/`, `system/`, `progress/` | The other pages. The buttons at the top are in `_layouts/default.html` |
 | `_posts/` | Blog posts |
 | `blog/`, `write/` | The list of posts, and the page for starting one |
 | `images/` | Screenshots, and pictures for posts |
