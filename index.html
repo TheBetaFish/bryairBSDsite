@@ -5,11 +5,29 @@ layout: default
   <img src="/logo.webp" width="960" height="675" alt="The bryairBSD logo: a blue glass sphere with a white B, and a steel ring around it">
   <h1>bryairBSD</h1>
   <p class="tag">A desktop operating system, built on FreeBSD</p>
-  <div class="go"><a class="btn main" href="https://github.com/TheBetaFish/bryairBSD">Source code</a><a class="btn" href="#building">Build it</a></div>
-  <p class="fine">There is nothing to install yet, but you can <a href="#building">try it in a virtual machine</a>.</p>
+  <div class="go"><a class="btn main" href="#download">Download 0.01</a><a class="btn" href="https://github.com/TheBetaFish/bryairBSD">Source code</a></div>
+  <p class="fine">The first release is out, to try in a virtual machine. There is no installer yet.</p>
 </div></div>
 
 <main>
+<section class="wrap split" id="download">
+  <div><h2>Download</h2>
+    <p><b>bryairBSD 0.01</b> is a disk image for a virtual machine, and starts straight into the desktop. It’s the first release, and very early.</p>
+    <p><a class="btn main" href="https://github.com/TheBetaFish/bryairBSD/releases/download/0.01/bryairBSD-0.01-amd64.qcow2">Get the disk image</a></p>
+    <p class="aside">173&nbsp;MB, for 64-bit Intel and AMD processors. <a href="https://github.com/TheBetaFish/bryairBSD/releases/tag/0.01">Release notes, checksums and licenses</a></p>
+    <p>The desktop runs as root and never asks for a password. Don’t keep anything important in it, and don’t let others reach it over a network.</p>
+  </div>
+  <div><h3>To start it</h3>
+    <p>On Linux with QEMU, in the folder that the image is in:</p>
+    <pre class="cmd" tabindex="0">qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 2G \
+  -drive file=bryairBSD-0.01-amd64.qcow2,format=qcow2,if=virtio \
+  -nic user,model=virtio-net-pci \
+  -device qemu-xhci -device usb-tablet</pre>
+    <p>On Arch and CachyOS, <code>sudo pacman -S qemu-desktop</code> installs QEMU.</p>
+    <p>It has only been run in QEMU so far, not on a real computer.</p>
+  </div>
+</section>
+
 <section class="wrap" id="desktop">
   <h2>Desktop</h2>
   <div class="split even">
@@ -26,11 +44,11 @@ make &amp;&amp; ./bryair-desktop</pre>
     </div>
   </div>
   <div class="shots tall">
-    <figure class="big"><a href="/images/desktop.webp"><img src="/images/desktop.webp" width="1600" height="900" alt="The desktop: a terminal, the file manager and a clock over a background with a blue planet and its steel ring. A steel bar along the bottom has the bryairBSD logo, the open windows and the time"></a><figcaption>A terminal, the files and a clock</figcaption></figure>
+    <figure class="big"><a href="/images/desktop-on-bryairbsd.webp"><img src="/images/desktop-on-bryairbsd.webp" width="1280" height="800" alt="The desktop on bryairBSD: a terminal where uname prints FreeBSD 16.0-CURRENT, a clock, and a task list that says add a login screen, make a web browser, and put bryairBSD on a real computer"></a><figcaption>On bryairBSD, with a terminal, the clock and a task list</figcaption></figure>
     <figure><a href="/images/desktop-settings.webp"><img src="/images/desktop-settings.webp" width="1600" height="900" alt="The settings, open at eight backgrounds to choose from, over a background of a sunrise behind a planet"></a><figcaption>Eight backgrounds, or a picture of your own</figcaption></figure>
     <figure><a href="/images/desktop-dark.webp"><img src="/images/desktop-dark.webp" width="1600" height="900" alt="Mines and a calculator in dark colors with orange highlights, over a background with northern lights"></a><figcaption>Dark colors, with Mines and the calculator</figcaption></figure>
   </div>
-  <p class="aside">BDE took these pictures itself, running on Linux.</p>
+  <p class="aside">The two smaller pictures were taken on Linux.</p>
 </section>
 
 <section class="wrap" id="running">
@@ -69,7 +87,7 @@ make &amp;&amp; ./bryair-desktop</pre>
     <tr><th scope="row">Our own utilities</th><td><b>Included.</b> Seven so far</td></tr>
     <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>Included.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
     <tr><th scope="row">Mac programs</th><td><b>Works on Linux.</b> Compiles for bryairBSD, but hasn’t been run there yet</td></tr>
-    <tr><th scope="row">Disk image</th><td><b>Works.</b> For virtual machines, and you make it yourself</td></tr>
+    <tr><th scope="row"><a href="#download">Disk image</a></th><td><b>0.01 is out.</b> For virtual machines</td></tr>
     <tr><th scope="row">Web browser</th><td>Planned</td></tr>
     <tr><th scope="row">Desktop installer</th><td>Planned</td></tr>
     </tbody>
@@ -156,13 +174,13 @@ make &amp;&amp; ./bryair-desktop</pre>
 
 <section class="wrap split" id="building">
   <div><h2>Building</h2>
-    <h3>To try it in a virtual machine</h3>
-    <p>On Linux, this builds everything and makes a disk image with the desktop. It needs no root, but it does need clang&nbsp;19 or newer, and about 6&nbsp;GB of space besides the source. If something is missing, it says what to install.</p>
+    <h3>The disk image, on Linux</h3>
+    <p>This builds everything from the newest source and makes a disk image like <a href="#download">the one to download</a>. It needs no root, but it does need clang&nbsp;19 or newer, and about 6&nbsp;GB of space besides the source. If something is missing, it says what to install.</p>
     <pre class="cmd" tabindex="0">git clone --depth 1 https://github.com/TheBetaFish/bryairBSD
 cd bryairBSD
 tools/bryair/make-image.sh</pre>
-    <p>At the end it prints the command that starts the image in QEMU. The image is only for testing: the desktop starts as root, and there is no password.</p>
-    <h3>On FreeBSD</h3>
+    <p>At the end it prints the command that starts the image in QEMU.</p>
+    <h3>The system, on FreeBSD</h3>
     <p>It builds the way FreeBSD does. These commands only build it. To install the result, follow <a href="https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld">the FreeBSD handbook</a>.</p>
     <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/bryairBSD
 cd bryairBSD

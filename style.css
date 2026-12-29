@@ -123,6 +123,7 @@ footer p+p{margin:0}
 
 .aside{margin-top:16px;font-size:14px;color:var(--soft)}
 #building h3{margin-top:20px}
+#download .cmd{font-size:13px}
 
 /* blog */
 .title h1{font-size:clamp(32px,4.6vw,46px);line-height:1.1;overflow-wrap:break-word}
@@ -156,7 +157,8 @@ main ol{margin:0;padding-left:1.4em;max-width:68ch}main ol li{margin-block:.4em}
 
 @media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.split,.split.wide,.split.even,#building,#mac .split,.feeds,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1060px){nav a{padding:0 9px;font-size:14px}nav{gap:6px}}
 @media(max-width:760px){header .wrap{padding-inline:10px}.logo{width:100%;justify-content:center}nav{width:100%;gap:8px 5px}nav a{flex:1 0 auto;padding:0 6px;font-size:14px}}
-@media(max-width:540px){nav a{flex:1 0 19%;min-width:max-content;white-space:nowrap}}
+@media(max-width:620px){nav a{flex:1 0 19%;min-width:max-content;white-space:nowrap}}
 @media(max-width:400px){nav{gap:8px 4px}nav a{padding:0 3px;font-size:13px}}
 @media(max-width:480px){th,td{padding:8px 10px}}
