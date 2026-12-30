@@ -38,6 +38,7 @@ with this.
 | --- | --- |
 | `index.html` | The front page |
 | `download/`, `desktop/`, `system/`, `progress/` | The other pages. The buttons at the top are in `_layouts/default.html` |
+| `404.html` | What GitHub Pages shows for an address that has no page |
 | `_posts/` | Blog posts |
 | `blog/`, `write/` | The list of posts, and the page for starting one |
 | `images/` | Screenshots, and pictures for posts |

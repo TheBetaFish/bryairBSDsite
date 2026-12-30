@@ -133,6 +133,13 @@ footer p+p{margin:0}
 .show h2 a:hover{color:var(--link)}
 .shows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:40px}
 
+/* 404 */
+.lost .wrap{padding-block:26px 54px}
+.lost img{width:min(430px,86vw);margin-bottom:4px}
+.lost h1{font-size:clamp(64px,10vw,104px)}
+.lost .tag{margin-top:6px}
+.lost .fine{margin-top:12px}
+
 /* blog */
 .title h1{font-size:clamp(32px,4.6vw,46px);line-height:1.1;overflow-wrap:break-word}
 .title{border-top:0}
