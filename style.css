@@ -140,16 +140,7 @@ footer p+p{margin:0}
 .lost .tag{margin-top:6px}
 .lost .fine{margin-top:12px}
 
-/* games, and what's hidden */
-.game canvas{display:block;width:100%;border:1px solid var(--screen-edge);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.games .go{justify-content:flex-start;margin-top:0}
-[hidden]{display:none!important}
-.games .game{margin:16px 0 40px}
-.games .game.small{max-width:640px}
-.lost .game{max-width:860px;margin:14px auto 26px}
-.lost .btn{margin-top:0}
-.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
-.rolls{position:fixed;left:-170px;bottom:0;width:160px;height:auto;pointer-events:none;z-index:8}
+/* the terminal behind the ` key */
 .whole{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:20px;background:#000;color:#dcdfe2;outline:0}
 .whole img{max-width:100%;max-height:100%}
 .whole pre{white-space:pre-wrap;font-size:15px}

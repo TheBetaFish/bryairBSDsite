@@ -39,9 +39,7 @@ with this.
 | `index.html` | The front page |
 | `download/`, `desktop/`, `system/`, `progress/` | The other pages. The buttons at the top are in `_layouts/default.html` |
 | `404.html` | What GitHub Pages shows for an address that has no page |
-| `play/` | The page with the games. No button leads there |
-| `games.js` | The two games, also the one on the 404 page |
-| `fun.js` | The snow, the terminal and the robot that rolls by |
+| `terminal.js` | The small terminal that the `` ` `` key opens |
 | `_posts/` | Blog posts |
 | `blog/`, `write/` | The list of posts, and the page for starting one |
 | `images/` | Screenshots, and pictures for posts |
