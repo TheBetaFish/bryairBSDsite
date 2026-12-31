@@ -12,7 +12,8 @@ description: Get bryairBSD 0.01, a disk image for virtual machines, or build it 
   <div><p><b>bryairBSD 0.01</b> is a disk image for a virtual machine, and starts straight into the desktop. It’s the first release, and very early.</p>
     <p><a class="btn main" href="https://github.com/TheBetaFish/bryairBSD/releases/download/0.01/bryairBSD-0.01-amd64.qcow2">Get the disk image</a></p>
     <p class="aside">173&nbsp;MB, for 64-bit Intel and AMD processors. <a href="https://github.com/TheBetaFish/bryairBSD/releases/tag/0.01">Release notes, checksums and licenses</a></p>
-    <p>The desktop runs as root and never asks for a password. Don’t keep anything important in it, and don’t let others reach it over a network.</p>
+    <p>A lot is newer than this image: the login screen, the new look of the desktop, Linux programs and our own boot loader. To get those now, <a href="#building">build an image yourself</a>.</p>
+    <p>In 0.01, the desktop runs as root and never asks for a password. Don’t keep anything important in it, and don’t let others reach it over a network.</p>
   </div>
   <div><h3>To start it</h3>
     <p>On Linux with QEMU, in the folder that the image is in:</p>
@@ -28,11 +29,11 @@ description: Get bryairBSD 0.01, a disk image for virtual machines, or build it 
 <section class="wrap split" id="building">
   <div><h2>Building</h2>
     <h3>The disk image, on Linux</h3>
-    <p>This builds everything from the newest source and makes a disk image like <a href="#download">the one to download</a>. It needs no root, but it does need clang&nbsp;19 or newer, and about 6&nbsp;GB of space besides the source. If something is missing, it says what to install.</p>
+    <p>This builds everything from the newest source and makes a disk image for a virtual machine. It needs no root, but it does need clang&nbsp;19 or newer, and about 6&nbsp;GB of space besides the source. If something is missing, it says what to install.</p>
     <pre class="cmd" tabindex="0">git clone --depth 1 https://github.com/TheBetaFish/bryairBSD
 cd bryairBSD
 tools/bryair/make-image.sh</pre>
-    <p>At the end it prints the command that starts the image in QEMU.</p>
+    <p>At the end it prints the command that starts the image in QEMU. The first time, bryairBSD asks for your name and a password.</p>
     <h3>The system, on FreeBSD</h3>
     <p>It builds the way FreeBSD does. These commands only build it. To install the result, follow <a href="https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld">the FreeBSD handbook</a>.</p>
     <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/bryairBSD

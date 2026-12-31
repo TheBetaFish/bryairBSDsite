@@ -11,19 +11,21 @@ description: What works in bryairBSD, what is still to come, and the latest chan
 <section class="wrap split" id="status">
   <div>
     <h2>Status</h2>
-    <p>Right now bryairBSD is FreeBSD&nbsp;16&#8209;CURRENT with its own name, its own desktop and browser, and the first of our own utilities. An installer and support for Mac programs are still to come.</p>
+    <p>Right now bryairBSD is FreeBSD&nbsp;16&#8209;CURRENT with its own name, boot loader, desktop and browser, and the first of our own utilities. An installer and support for Mac programs are still to come.</p>
     <p>Large parts, like the desktop and the browser, have repositories of their own. The main one is the operating system underneath.</p>
   </div>
   <table>
     <thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead>
     <tbody>
     <tr><th scope="row">Base system</th><td><b>Boots.</b> FreeBSD 16-CURRENT</td></tr>
-    <tr><th scope="row"><a href="https://github.com/TheBetaFish/BDE">Desktop environment</a></th><td><b>Works.</b> Only root can use it so far</td></tr>
-    <tr><th scope="row"><a href="https://github.com/TheBetaFish/bryBrowser">Web browser</a></th><td><b>Works.</b> No JavaScript yet, and not in the disk image yet</td></tr>
+    <tr><th scope="row"><a href="https://github.com/TheBetaFish/BDE">Desktop environment</a></th><td><b>Works.</b> With accounts, a login screen and Linux programs. No sound yet</td></tr>
+    <tr><th scope="row">Boot loader</th><td><b>Our own.</b> For UEFI and BIOS, with UFS disks</td></tr>
+    <tr><th scope="row">Graphics card</th><td><b>Works on Linux,</b> through Vulkan. On bryairBSD it still needs a driver</td></tr>
+    <tr><th scope="row"><a href="https://github.com/TheBetaFish/bryBrowser">Web browser</a></th><td><b>Works.</b> With JavaScript. No video or sound yet, and not in the disk image yet</td></tr>
     <tr><th scope="row">Our own utilities</th><td><b>Included.</b> Seven so far</td></tr>
-    <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>Included.</b> About 140 small commands, which will replace FreeBSD’s one at a time where they do the same job</td></tr>
+    <tr><th scope="row"><a href="https://landley.net/toybox/">toybox</a></th><td><b>Included.</b> 37 of its small commands have replaced FreeBSD’s so far</td></tr>
     <tr><th scope="row">Mac programs</th><td><b>Works on Linux.</b> Compiles for bryairBSD, but hasn’t been run there yet</td></tr>
-    <tr><th scope="row"><a href="/download/">Disk image</a></th><td><b>0.01 is out.</b> For virtual machines</td></tr>
+    <tr><th scope="row"><a href="/download/">Disk image</a></th><td><b>0.01 is out.</b> For virtual machines, and older than much of this</td></tr>
     <tr><th scope="row">Desktop installer</th><td>Planned</td></tr>
     </tbody>
   </table>
@@ -34,20 +36,22 @@ description: What works in bryairBSD, what is still to come, and the latest chan
   <p>FreeBSD’s own changes are merged in too. They are in <a href="https://cgit.freebsd.org/src/log/">FreeBSD’s log</a>.</p>
   <div class="feeds">
     <div><h3>bryairBSD</h3><ul>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/c558057f9d0ad25a47c070c3193349a47edf59c9">Add the desktop to the disk image</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/24a2e143d1c53d0e8da561279459d49088badf01">tools/bryair: Add a script that makes a disk image on Linux</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/822d21f29d8d34f389bc156e6de5685692547d9c">build: Build lex before kbdcontrol</a></li>
-      <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/35dcfaf09280c404750de186638fee92b118ff27">Give bryairBSD its own name and logo</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/4c128a6e8c26e27048a7225500ed1198c9ef2cf4">make-image: Start with our own boot loader and the login screen</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/d314cc8fe8159b81548c219ed440a8d2c49db661">stand/bryair: Add our own boot loader, for UEFI and BIOS</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/b3089c8abe86a092fbca8afb1431a5f63cfb9011">toybox: Use 13 more of its commands instead of FreeBSD’s</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/bryairBSD/commit/2a51b54f9bbb7ee1567a30a2c73cb7722f5a5da5">libvulkan: Add our own Vulkan loader and headers</a></li>
     </ul><a href="https://github.com/TheBetaFish/bryairBSD/commits">All changes</a></div>
     <div><h3>BDE, the desktop</h3><ul>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/06ce0174f40c157d7e0bcbff117e94f3d0423d8c">Come to the front when started in the background</a></li>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/d3eea4f64d6c8cbbe78c3d0103cb58828ea3572f">Draw with all of the processor’s cores, and only what’s different</a></li>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/059262318a205fb04570ceab043a9842b18d0b62">Give apps buttons, fields, lists and a way to pick files</a></li>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/BDE/commit/4a4d76a2034496b0fd790b0cfab046fa40553728">Let other programs open windows, through a protocol of our own</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/BDE/commit/df6df6ebe3ced3dc320a68ae0650eb6f2b2d41a3">Add accounts, a login screen, and locking the screen</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/BDE/commit/545bfc3b5dc9f28b82437b61e6246c2297628bdd">Draw with the graphics card, by Vulkan</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/BDE/commit/168f342a79839f3caf64822cded4ef4309ac2fb4">Add a Wayland server, so that programs for Linux desktops open here</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/BDE/commit/87e0c0b9d99b65c76d0b6ec6f27ea8479bd65684">Make one theme of it, out of steel and glass</a></li>
     </ul><a href="https://github.com/TheBetaFish/BDE/commits">All changes</a></div>
     <div><h3>bryBrowser</h3><ul>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/2b4423da483e7e7e4b15d0ba655d0b7cb614324c">Rename the program to bryBrowser</a></li>
-      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/b5b4511a12b3d22fe69c87dc52b80730847bb605">Add the browser</a></li>
+      <li><time>2026-12-31</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/be4fb980793f832d73301452fc0dff3a32205666">Faster shadows, canvases and shapes, and pages closer to what they mean</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/9c17ea1b36c6552b02502ddd99ded2a6243ccb55">Private windows, saved passwords, and no ads</a></li>
+      <li><time>2026-12-30</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/aa4510c5787a6d32c30fde877b4b6fae870d8975">Faster: HTTP/2, styles only where something changed, a quicker engine</a></li>
+      <li><time>2026-12-29</time><a href="https://github.com/TheBetaFish/bryBrowser/commit/4d1d49e5f8d00ca213189681206131193d4775a7">Add a JavaScript engine of our own</a></li>
     </ul><a href="https://github.com/TheBetaFish/bryBrowser/commits">All changes</a></div>
     <div><h3>PReV</h3><ul>
       <li><time>2026-12-28</time><a href="https://github.com/TheBetaFish/PReV/commit/317d0b078abc9dc81880737ee8d9d522cf77582e">Allow any 0BSD code, Indium included, and nothing else</a></li>

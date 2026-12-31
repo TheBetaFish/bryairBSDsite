@@ -11,35 +11,50 @@ description: bryairBSD has its own desktop environment and its own web browser, 
 <section class="wrap" id="desktop">
   <div class="split even">
     <div>
-      <p><a href="https://github.com/TheBetaFish/BDE">BDE</a> is bryairBSD’s own desktop environment, written from scratch in C. It uses no library beyond the system’s own. The processor draws everything, down to the letters.</p>
+      <p><a href="https://github.com/TheBetaFish/BDE">BDE</a> is bryairBSD’s own desktop environment, written from scratch in C. It needs no library beyond the system’s own. The graphics card draws it through Vulkan, and where there’s none that it can use, the processor does.</p>
       <p>It comes with a terminal, a file manager, a text editor, Paint, a picture viewer, a calculator, a system monitor, a clock, a task list and two games. Other programs can open windows through its own protocol.</p>
+      <p>The first time, it asks for your name and a password and makes your account. After that there’s a login screen, and Super+L locks the screen. The desktop runs as you, and not as root.</p>
     </div>
     <div>
-      <p>It’s at an early stage. Only root can use it so far, there is no login screen or sound, and programs made for X or Wayland, like Firefox, don’t work in it yet.</p>
+      <p>It’s at an early stage. On bryairBSD the processor still does all the drawing, because the graphics card needs a driver there first. There is no sound, only the US keyboard layout, and only one screen.</p>
       <p>On Linux it also opens as a window on a Wayland desktop:</p>
       <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/BDE
 cd BDE
 make &amp;&amp; ./bryair-desktop</pre>
+      <p><a href="/download/">The 0.01 disk image</a> has an older version, without the new look, accounts and Linux programs.</p>
     </div>
   </div>
   <div class="shots tall">
-    <figure class="big"><a href="/images/desktop-on-bryairbsd.webp"><img src="/images/desktop-on-bryairbsd.webp" width="1280" height="800" alt="The desktop on bryairBSD: a terminal where uname prints FreeBSD 16.0-CURRENT, a clock, and a task list that says add a login screen, make a web browser, and put bryairBSD on a real computer"></a><figcaption>On bryairBSD, with a terminal, the clock and a task list</figcaption></figure>
-    <figure><a href="/images/desktop-settings.webp"><img src="/images/desktop-settings.webp" width="1600" height="900" alt="The settings, open at eight backgrounds to choose from, over a background of a sunrise behind a planet"></a><figcaption>Eight backgrounds, or a picture of your own</figcaption></figure>
+    <figure class="big"><a href="/images/desktop.webp"><img src="/images/desktop.webp" width="1600" height="900" alt="Files, a clock and a task list on the desktop, over a blue planet with a steel ring, a moon and asteroids. The task list says make an installer, add sound, and try it on a real computer"></a><figcaption>Files, the clock and a task list. The planet turns, and the asteroids move.</figcaption></figure>
+    <figure><a href="/images/desktop-login.webp"><img src="/images/desktop-login.webp" width="1600" height="900" alt="A steel panel that says Welcome to bryairBSD and asks for a name, a user name and a password, below the time and the date"></a><figcaption>The first start, where you make your account</figcaption></figure>
+    <figure><a href="/images/desktop-settings.webp"><img src="/images/desktop-settings.webp" width="1600" height="900" alt="The settings, open at eight backgrounds to choose from, with a switch for the moving background"></a><figcaption>Eight backgrounds, or a picture of your own</figcaption></figure>
     <figure><a href="/images/desktop-dark.webp"><img src="/images/desktop-dark.webp" width="1600" height="900" alt="Mines and a calculator in dark colors with orange highlights, over a background with northern lights"></a><figcaption>Dark colors, with Mines and the calculator</figcaption></figure>
+    <figure><a href="/images/desktop-chromium.webp"><img src="/images/desktop-chromium.webp" width="1600" height="900" alt="Chromium in a window on the desktop, showing this website"></a><figcaption>Chromium, a program made for Linux desktops</figcaption></figure>
   </div>
-  <p class="aside">The two smaller pictures were taken on Linux.</p>
+  <p class="aside">These pictures were taken on Linux.</p>
 </section>
+
+<section class="steel band" id="wayland"><div class="wrap split even">
+  <div>
+    <h2>Linux programs</h2>
+    <p>Programs made for Linux desktops talk to them through Wayland. BDE has its own Wayland server, so they open in it as well, and the ones that are installed are in its menu.</p>
+  </div>
+  <div>
+    <p>Chromium, the terminal foot, and programs made with GTK&nbsp;3, GTK&nbsp;4 and Qt&nbsp;5 have been tried so far. Programs that only know the older X11 don’t open, and you can’t drag things from one program to another yet.</p>
+  </div>
+</div></section>
 
 <section class="wrap" id="browser">
   <h2>Browser</h2>
   <div class="split even">
     <div>
-      <p><a href="https://github.com/TheBetaFish/bryBrowser">bryBrowser</a> is bryairBSD’s own web browser, written from scratch in C. It isn’t built on WebKit, Chromium or Firefox. Reading pages, laying them out, pictures and encryption are all its own code.</p>
-      <p>It has tabs, bookmarks, downloads, search on the page, zoom and dark pages. It gives up root before it loads anything.</p>
-      <p>There is no JavaScript yet, so pages that need it stay empty or don’t react. It’s new code that nobody else has checked, encryption included, so don’t use it for your bank.</p>
+      <p><a href="https://github.com/TheBetaFish/bryBrowser">bryBrowser</a> is bryairBSD’s own web browser, written from scratch in C. It isn’t built on WebKit, Chromium or Firefox. The JavaScript engine, reading pages, laying them out, pictures and encryption are all its own code.</p>
+      <p>It has tabs, bookmarks, downloads, private windows, saved passwords, printing to PDF, and dark pages. It blocks ads, and keeps you signed in.</p>
+      <p>Each page runs in a locked process of its own, which can’t open files or connect to anything by itself.</p>
     </div>
     <div>
-      <p>It isn’t in the 0.01 disk image. On Linux you can build it with the desktop:</p>
+      <p>Video, sound, WebGL and WebAssembly are still missing, and pages with heavy scripts are slow. It’s new code that nobody else has checked, encryption included, so don’t use it for your bank.</p>
+      <p>It isn’t in the disk image. On Linux you can build it with the desktop:</p>
       <pre class="cmd" tabindex="0">git clone https://github.com/TheBetaFish/BDE
 git clone https://github.com/TheBetaFish/bryBrowser
 make -C BDE
@@ -49,7 +64,7 @@ make BDEINC=../BDE/lib BDELIB=../BDE/lib/libbde.a</pre>
     </div>
   </div>
   <div class="shots">
-    <figure class="big"><a href="/images/browser-on-bryairbsd.webp"><img src="/images/browser-on-bryairbsd.webp" width="1280" height="800" alt="bryBrowser on the bryairBSD desktop, with a tab, an address bar and the front page of this website"></a><figcaption>This website in bryBrowser, on bryairBSD</figcaption></figure>
+    <figure class="big"><a href="/images/browser.webp"><img src="/images/browser.webp" width="1600" height="900" alt="bryBrowser on the desktop with the front page of this website, and a small terminal open on the page in which ls, uname and fortune were typed"></a><figcaption>This website in bryBrowser, on Linux. The terminal on the page is JavaScript.</figcaption></figure>
   </div>
 </section>
 </main>

@@ -1,24 +1,34 @@
 ---
 layout: default
 title: System
-description: bryairBSD running, its own utilities, and support for Mac programs.
+description: bryairBSD running, its own boot loader and utilities, and support for Mac programs.
 ---
 <div class="title steel"><div class="wrap">
   <h1>System</h1>
-  <p>FreeBSD, our own utilities, and Mac programs.</p>
+  <p>FreeBSD, our own boot loader and utilities, and Mac programs.</p>
 </div></div>
 <main>
 <section class="wrap" id="running">
   <h2>Running</h2>
-  <p>It boots. These are real screens from bryairBSD. Select one to see it full size.</p>
+  <p>It boots. Select a picture to see it full size.</p>
   <div class="shots">
-    <figure class="big"><a href="/images/boot-menu.png"><img src="/images/boot-menu.png" width="1280" height="800" alt="The boot menu, with the bryairBSD name in silver letters, a list of ways to boot, and the logo: a blue glass sphere with a white B and a steel ring"></a><figcaption>The boot menu</figcaption></figure>
+    <figure class="big"><a href="/images/boot-loader.webp"><img src="/images/boot-loader.webp" width="1280" height="720" alt="The boot menu: the logo, a blue glass sphere with a white B and a steel ring, above the choices Start bryairBSD, Start and show messages, Start for repairs, Firmware settings, Restart and Turn off"></a><figcaption>The menu of our own boot loader</figcaption></figure>
     <figure><a href="/images/startup.png"><img src="/images/startup.png" width="1280" height="800" alt="The bryairBSD logo in the middle of a black screen"></a><figcaption>What you see while it starts</figcaption></figure>
-    <figure><a href="/images/boot-menu-text.png"><img src="/images/boot-menu-text.png" width="1440" height="800" alt="The same boot menu in plain text, with the name and the logo drawn in letters and symbols"></a><figcaption>The boot menu on a screen without graphics</figcaption></figure>
-    <figure><a href="/images/login.png"><img src="/images/login.png" width="1440" height="800" alt="Logging in as root. The welcome message says Welcome to bryairBSD, and lists the website, the source code and a few commands to start with"></a><figcaption>Logging in</figcaption></figure>
+    <figure><a href="/images/login.png"><img src="/images/login.png" width="1440" height="800" alt="Logging in as root. The welcome message says Welcome to bryairBSD, and lists the website, the source code and a few commands to start with"></a><figcaption>Logging in on a text console</figcaption></figure>
     <figure><a href="/images/shell.png"><img src="/images/shell.png" width="1440" height="800" alt="A root shell on bryairBSD. uname prints FreeBSD 16.0-CURRENT GENERIC-NODEBUG, df shows 555M used, and pidof, mount and sysctl print their results"></a><figcaption>A shell, with our own <b>pidof</b>, <b>mount</b> and <b>sysctl</b></figcaption></figure>
     <figure><a href="/images/bedit.png"><img src="/images/bedit.png" width="1440" height="800" alt="bedit with line numbers and a short C program that prints hello from bryairBSD. The status line says saved hello.c"></a><figcaption>A C program written in <b>bedit</b>, our editor</figcaption></figure>
     <figure><a href="/images/bpager.png"><img src="/images/bpager.png" width="1440" height="800" alt="The manual page of bedit, with a status line that says standard input, line 1, h: help, q: quit"></a><figcaption>bedit’s manual page in <b>bpager</b>, our pager</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" id="own">
+  <h2>Our own parts</h2>
+  <p>FreeBSD is replaced piece by piece, where something of our own or under 0BSD does the same job. <a href="https://github.com/TheBetaFish/bryairBSD/blob/main/.github/REPLACING.md">The plan</a> says what’s next.</p>
+  <div class="feeds">
+    <div><h3>Boot loader</h3><p>Written from scratch, for UEFI and for older BIOS computers. Press a key while the logo is there, and a menu lets you see the messages, start for repairs, or go back to the system from before an update. It only reads UFS disks so far, not ZFS or encrypted ones.</p></div>
+    <div><h3>Vulkan</h3><p>Programs draw with the graphics card through <code>libvulkan</code>. Ours is written from the public specification, and so are its headers. Drivers aren’t part of the system: they are add-ons that you install.</p></div>
+    <div><h3>Small commands</h3><p>37 commands, such as <code>mkdir</code>, <code>sleep</code>, <code>cut</code> and <code>wc</code>, now come from <a href="https://landley.net/toybox/">toybox</a> and not from FreeBSD. Each one was compared with FreeBSD’s first.</p></div>
+    <div><h3>Desktop</h3><p>The login screen, the accounts and the desktop are <a href="/desktop/">BDE</a>, our own. It also brings its own fonts, Bryair Sans and Bryair Mono, for all other programs.</p></div>
   </div>
 </section>
 

@@ -21,7 +21,7 @@ const COMMANDS = {
   sudo: () => say('You’re already root.'), startx: () => say('There’s no X here. The desktop draws itself: cd desktop'),
   rm: a => say(a.some(x => /^-\w*r/.test(x)) ? 'rm: the robot is holding on to it' : 'rm: Read-only file system'),
   panic: () => screen(make('pre', { textContent: 'panic: mask string snapped\ncpuid = 0\nKDB: stack backtrace:\nwobble() at wobble+0x1f\nroll_over_floppy() at roll_over_floppy+0x404\nmain() at main+0x2a\n\nNot really. Press a key to go back.' })),
-  reboot: () => { screen(make('img', { src: '/images/boot-menu.png', alt: 'The boot menu of bryairBSD' })); setTimeout(() => location.reload(), 2600); },
+  reboot: () => { screen(make('img', { src: '/images/boot-loader.webp', alt: 'The boot menu of bryairBSD' })); setTimeout(() => location.reload(), 2600); },
 };
 COMMANDS.open = COMMANDS.cd; COMMANDS.shutdown = COMMANDS.reboot;
 let term, out, line, before; const past = []; let back = 0;
