@@ -140,6 +140,29 @@ footer p+p{margin:0}
 .lost .tag{margin-top:6px}
 .lost .fine{margin-top:12px}
 
+/* games, and what's hidden */
+.game canvas{display:block;width:100%;border:1px solid var(--screen-edge);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.games .go{justify-content:flex-start;margin-top:0}
+[hidden]{display:none!important}
+.games .game{margin:16px 0 40px}
+.games .game.small{max-width:640px}
+.lost .game{max-width:860px;margin:14px auto 26px}
+.lost .btn{margin-top:0}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.rolls{position:fixed;left:-170px;bottom:0;width:160px;height:auto;pointer-events:none;z-index:8}
+.whole{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:20px;background:#000;color:#dcdfe2;outline:0}
+.whole img{max-width:100%;max-height:100%}
+.whole pre{white-space:pre-wrap;font-size:15px}
+.term{position:fixed;z-index:10;left:50%;bottom:14px;translate:-50% 0;width:min(720px,100vw - 20px);color:#dcdfe2;background:#121416;border:1px solid #000;box-shadow:0 10px 34px rgb(0 0 0/.55);font:14px/1.5 Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace}
+.term .bar{display:flex;align-items:center;justify-content:space-between;padding-left:12px;font:700 14px/1 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;color:#23272b;background:var(--brush) 0 0/512px 128px,linear-gradient(#eceef0,#c3c9cf);border-bottom:1px solid #000;box-shadow:inset 0 1px 0 #fff}
+.term button{width:44px;height:38px;border:0;background:none;color:inherit;font:700 22px/1 sans-serif;cursor:pointer}
+.term button:hover{background:#c4271f;color:#fff}
+.term .out{height:min(260px,38vh);overflow-y:auto;padding:10px 12px 0;white-space:pre-wrap;overflow-wrap:anywhere;color-scheme:dark;scrollbar-width:thin;scrollbar-color:#6d757d #121416}
+.term .typed{color:#9ccbff}
+.term form{display:flex;padding:4px 12px 12px}
+.term label{color:#9ccbff;white-space:pre}
+.term input[type=text]{flex:1;min-height:0;max-width:none;padding:0;margin:0;border:0;box-shadow:none;outline:0;background:none;color:#fff;font:inherit}
+
 /* blog */
 .title h1{font-size:clamp(32px,4.6vw,46px);line-height:1.1;overflow-wrap:break-word}
 .title{border-top:0}

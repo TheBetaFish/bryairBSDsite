@@ -18,6 +18,7 @@
 <link rel="alternate" type="application/atom+xml" title="bryairBSD blog" href="/feed.xml">
 </head>
 <body>
+<!-- You look at the source too? Then press the ` key on the page. -->
 <header id="top"><div class="wrap">
   <a class="logo" href="/"><img src="/mark.png" width="50" height="50" alt="">bryairBSD</a>
   <nav aria-label="Main">
@@ -33,5 +34,9 @@
   <p>Thanks to the FreeBSD Project, for more than thirty years of work that this starts from, and to Rob Landley and everyone who worked on toybox.</p>
   <p>bryairBSD is a separate project, and isn’t affiliated with or endorsed by FreeBSD. Please don’t send FreeBSD bug reports about bryairBSD.</p>
 </div></footer>
+<script src="/fun.js?v={{ site.time | date: '%s' }}"></script>
+{%- if page.games %}
+<script src="/games.js?v={{ site.time | date: '%s' }}"></script>
+{%- endif %}
 </body>
 </html>
